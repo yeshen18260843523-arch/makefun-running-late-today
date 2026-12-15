@@ -1,31 +1,23 @@
-# The Funniest Reason You're Running Late Today
+# Running Late Today
 
-[![make.fun contest](https://make.fun/badge/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c.svg)](https://make.fun/bounty/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c)
+[![make.fun · u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c](https://make.fun/badge/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c.svg)](https://make.fun/bounty/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c)
 [![rank](https://make.fun/badge/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c/yeshen18260843523-arch/makefun-running-late-today/rank.svg)](https://make.fun/bounty/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c)
 [![reward](https://make.fun/badge/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c/yeshen18260843523-arch/makefun-running-late-today/reward.svg)](https://make.fun/bounty/u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-90-1758-one-line-the-funniest-reason-you-b0574b4c)
 
-A single sentence for the make.fun one-line contest about running
-late today — no traffic, no broken alarm, just manners.
+The best late excuses are the ones that quietly confess something. Traffic says nothing about you; a houseplant staging an intervention says everything. Somewhere in this person's home is a plant that has been keeping records — dates missed, amounts poured, that one optimistic flood before a holiday — and this morning it finally called a meeting. You cannot rush out the door in the middle of that. You have to sit down. You have to look at the charts.
 
-## Anatomy of the delay
+That last detail is the payload. An intervention is already a lot for a fern, but charts mean preparation: axes, trends, a downward line labelled with your name. The line therefore climbs a little ladder — plant, intervention, watering schedule, charts — and the code cross-examines the excuse to make sure every rung is still there, in order, before it is allowed to be handed in.
 
-The wave was the mistake. Once you have waved back through the
-window, walking out the door means a conversation, so the only
-polite move left is hiding until the coast clears — which takes
-longer than the chat would have. `main.py` tells it in three beats
-(wave, wait, escape) and checks that the sentence still lands on
-the word "conversation", because that is what was being avoided all
-along.
-
-## Run
+## How to run
 
 ```bash
 python3 main.py
 ```
 
-Output goes to `/output/entry.txt`, falling back to `./entry.txt`.
+Running it prints the excuse and writes it to `/output/entry.txt` with no trailing newline, creating `/output` first if needed.
 
-## Relatability clause
+## What the code checks
 
-Introverts will recognise the hiding. Extroverts will recognise
-being the neighbour. Both are late now.
+- A single line, no longer than 200 characters.
+- It opens with the apology, "Sorry I'm late", before any plant is blamed.
+- The escalation ladder (houseplant, intervention, watering schedule, charts) appears in order, and the line ends on "brought charts."

@@ -1,57 +1,67 @@
-"""One Line: The Funniest Reason You're Running Late Today.
+"""An apology, derailed by a houseplant with presentation skills.
 
-The trap is social, not mechanical: a wave through a window creates
-an obligation, and escaping the obligation costs more time than the
-conversation would have.  The excuse is told as a tiny three-beat
-story — wave, wait, freedom — compressed into a single sentence.
+Traffic is believable and therefore boring.  A fern that has prepared
+charts about your watering schedule is neither, which is exactly why
+it works as an excuse: nobody can picture it, yet everybody can
+picture being judged by something they forgot to water.
 """
 
-import os
+import re
+from dataclasses import dataclass
 
-# Story beats in order; the comedy is that beat two is pure waiting.
-BEATS = [
-    "I'm running late because I waved back at my neighbour through the window,",
-    "then had to wait until he'd gone",
-    "so it wouldn't become a conversation.",
-]
-
-
-def tell_it():
-    """Join the beats with single spaces into the submitted line."""
-    return " ".join(BEATS)
+EXCUSE = (
+    "Sorry I'm late — my houseplant staged an intervention about my "
+    "watering schedule, and it brought charts."
+)
+LIMIT = 200
+WHERE_IT_LANDS = "/output/entry.txt"
 
 
-def check_story(line):
-    """One line, neighbour present, and the wait must be the cause."""
-    if "\n" in line or line.count(".") != 1:
-        raise ValueError("one line, one sentence, one small disaster")
-    if "neighbour" not in line or "window" not in line:
-        raise ValueError("the neighbour at the window is the inciting incident")
-    if "wait" not in line:
-        raise ValueError("without the wait there is no lateness")
-    if not line.startswith("I'm running late because"):
-        raise ValueError("open with the lateness, then confess why")
-    # Keep it a short line, and keep the punchline word last: the
-    # feared outcome is a conversation, not the lateness itself.
-    if not 15 <= len(line.split()) <= 32:
-        raise ValueError("a one-liner should stay snack-sized")
-    if not line.endswith("conversation."):
-        raise ValueError("land on 'conversation.' — that is the joke")
-    return line
+@dataclass(frozen=True)
+class LateArrival:
+    """The excuse plus the small print that keeps it funny."""
+
+    excuse: str
+    limit: int = LIMIT
+
+    def cross_examine(self) -> list[str]:
+        """Return every way this alibi could fall apart, if any."""
+        faults: list[str] = []
+        text = self.excuse
+        if len(text.splitlines()) != 1:
+            faults.append("an excuse delivered in paragraphs is a confession")
+        if len(text) > self.limit:
+            faults.append(f"{len(text)} characters exceeds the {self.limit} limit")
+        if not text.startswith("Sorry I'm late"):
+            faults.append("apologise first, blame the plant second")
+        # The escalation ladder: plant, intervention, watering, charts.
+        ladder = ["houseplant", "intervention", "watering schedule", "charts"]
+        positions = [text.find(rung) for rung in ladder]
+        if -1 in positions or positions != sorted(positions):
+            faults.append("the escalation must climb plant -> charts in order")
+        if not re.search(r"brought charts\.$", text):
+            faults.append("the final word belongs to the charts")
+        if "  " in text or ", and it brought" not in text:
+            faults.append("keep the pause before the charts, and no double spaces")
+        return faults
+
+    def hand_it_in(self) -> None:
+        """File the excuse at the contest path, creating folders en route."""
+        import os
+
+        os.makedirs(os.path.dirname(WHERE_IT_LANDS), exist_ok=True)
+        with open(WHERE_IT_LANDS, "w", encoding="utf-8") as sink:
+            sink.write(self.excuse)
 
 
-def put_it_in_writing(line):
-    """Write to /output/entry.txt, with a cwd fallback."""
-    try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(line)
-    except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(line)
+def arrive() -> None:
+    arrival = LateArrival(EXCUSE)
+    faults = arrival.cross_examine()
+    if faults:
+        raise RuntimeError("This excuse will not hold up: " + " | ".join(faults))
+    arrival.hand_it_in()
+    print(arrival.excuse)
 
 
 if __name__ == "__main__":
-    excuse = check_story(tell_it())
-    put_it_in_writing(excuse)
-    print(f"{excuse}\n({len(excuse)} chars, {len(excuse.split())} words)")
+    arrive()
